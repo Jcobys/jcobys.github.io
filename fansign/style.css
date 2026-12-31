@@ -7,7 +7,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #ff7eb6; outline-offs
 header, main, footer { max-width: 900px; margin: auto; padding: 26px 28px; }
 header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; text-decoration: none; color: inherit; }
-header img { border-radius: 14px; }
+header img { display: block; border-radius: 11px; }
 .site-navigation { margin-left: auto; font-size: 15px; }
 .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: 10px; text-decoration: none; }

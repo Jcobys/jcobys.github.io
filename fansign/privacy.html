@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>隱私權政策 · 應援燈牌</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-<a class="brand" data-page href="index.html">應援燈牌</a>
+<a class="brand" data-page href="index.html"><img src="icon.png" width="48" height="48" alt=""><span id="app-name">應援燈牌</span></a>
 <select id="language" aria-label="Language">
 <option value="zh-Hant">繁體中文</option>
 <option value="zh-Hans">简体中文</option>
@@ -193,7 +195,7 @@
     picker.value = language;
     document.documentElement.lang = language;
     document.title = current.dataset.title;
-    document.querySelector('.brand').textContent = current.dataset.app;
+    document.getElementById('app-name').textContent = current.dataset.app;
     document.querySelectorAll('a[data-page]').forEach(link => {
       const url = new URL(link.getAttribute('href'), location.href);
       url.searchParams.set('lang', language);
