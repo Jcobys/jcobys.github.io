@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>應援燈牌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" data-page href="index.html">應援燈牌</a>
+<select id="language" aria-label="Language">
+<option value="zh-Hant">繁體中文</option>
+<option value="zh-Hans">简体中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="en">English</option>
+</select>
+</header>
+<main>
+<article lang="zh-Hant" data-language="zh-Hant" data-title="應援燈牌" data-app="應援燈牌">
+<h1>應援燈牌</h1>
+<p class="intro">輸入文字變燈牌，換一頁就是應援棒。</p>
+<ul class="page-links">
+<li><a data-page href="privacy.html">隱私權政策</a></li>
+<li><a data-page href="terms.html">使用條款</a></li>
+<li><a href="mailto:zlhibari@gmail.com">聯絡我們</a></li>
+</ul>
+</article>
+<article lang="zh-Hans" data-language="zh-Hans" data-title="应援灯牌" data-app="应援灯牌" hidden>
+<h1>应援灯牌</h1>
+<p class="intro">输入文字变灯牌，换一页就是应援棒。</p>
+<ul class="page-links">
+<li><a data-page href="privacy.html">隐私政策</a></li>
+<li><a data-page href="terms.html">用户协议</a></li>
+<li><a href="mailto:zlhibari@gmail.com">联系我们</a></li>
+</ul>
+</article>
+<article lang="ja" data-language="ja" data-title="推しボード" data-app="推しボード" hidden>
+<h1>推しボード</h1>
+<p class="intro">文字を入れれば電光ボード、となりのタブはペンライト。</p>
+<ul class="page-links">
+<li><a data-page href="privacy.html">プライバシーポリシー</a></li>
+<li><a data-page href="terms.html">利用規約</a></li>
+<li><a href="mailto:zlhibari@gmail.com">お問い合わせ</a></li>
+</ul>
+</article>
+<article lang="ko" data-language="ko" data-title="응원 전광판" data-app="응원 전광판" hidden>
+<h1>응원 전광판</h1>
+<p class="intro">글자를 쓰면 전광판, 옆 탭은 응원봉.</p>
+<ul class="page-links">
+<li><a data-page href="privacy.html">개인정보 처리방침</a></li>
+<li><a data-page href="terms.html">이용약관</a></li>
+<li><a href="mailto:zlhibari@gmail.com">문의하기</a></li>
+</ul>
+</article>
+<article lang="en" data-language="en" data-title="FanSign" data-app="FanSign" hidden>
+<h1>FanSign</h1>
+<p class="intro">Type to make a sign. Switch tabs for a light stick.</p>
+<ul class="page-links">
+<li><a data-page href="privacy.html">Privacy Policy</a></li>
+<li><a data-page href="terms.html">Terms of Use</a></li>
+<li><a href="mailto:zlhibari@gmail.com">Contact Us</a></li>
+</ul>
+</article>
+</main>
+<footer><a href="mailto:zlhibari@gmail.com">zlhibari@gmail.com</a></footer>
+<script>
+(() => {
+  const picker = document.getElementById('language');
+  const articles = [...document.querySelectorAll('[data-language]')];
+  const valid = value => articles.some(article => article.dataset.language === value);
+  const query = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem('fansign-language'); } catch (_) {}
+  const preferred = (navigator.languages || [navigator.language])[0] || 'en';
+  const automatic = /^zh-(Hant|TW|HK|MO)/i.test(preferred) ? 'zh-Hant' : /^zh/i.test(preferred) ? 'zh-Hans' : /^ja/i.test(preferred) ? 'ja' : /^ko/i.test(preferred) ? 'ko' : 'en';
+  function selectLanguage(language, remember) {
+    if (!valid(language)) return;
+    articles.forEach(article => { article.hidden = article.dataset.language !== language; });
+    const current = document.querySelector('[data-language="' + language + '"]');
+    picker.value = language;
+    document.documentElement.lang = language;
+    document.title = current.dataset.title;
+    document.querySelector('.brand').textContent = current.dataset.app;
+    document.querySelectorAll('a[data-page]').forEach(link => {
+      const url = new URL(link.getAttribute('href'), location.href);
+      url.searchParams.set('lang', language);
+      link.setAttribute('href', url.pathname.split('/').pop() + url.search + url.hash);
+    });
+    if (remember) { try { localStorage.setItem('fansign-language', language); } catch (_) {} }
+    const url = new URL(location.href);
+    url.searchParams.set('lang', language);
+    history.replaceState(null, '', url);
+  }
+  picker.addEventListener('change', () => selectLanguage(picker.value, true));
+  selectLanguage([query, saved].find(valid) || automatic, false);
+})();
+</script>
+</body>
+</html>
