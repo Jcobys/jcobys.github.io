@@ -1,0 +1,7 @@
+{
+  "applinks": {
+    "details": [
+      { "appIDs": ["XG4Z9MNFNT.com.fansign.led"], "components": [{ "/": "/fansign/s", "comment": "QR code" }] }
+    ]
+  }
+}

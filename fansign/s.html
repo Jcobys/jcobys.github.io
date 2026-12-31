@@ -135,8 +135,8 @@
 </script>
 <script>
 (() => {
-  // 上架后填 App Store 的数字 ID，下载按钮就会出现
-  const APP_STORE_ID = '';
+  // App Store 的数字 ID，清空就会改显示「即將上架」
+  const APP_STORE_ID = '6854195437';
   // 代码只在 # 后面，浏览器不会把它传给服务器
   function read() {
     const code = (location.hash.slice(1).match(/^[A-Za-z0-9_-]{12,8000}/) || [''])[0];
